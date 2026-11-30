@@ -1,0 +1,298 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{brand.name}} | Quality playbook</title>
+  <link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/assets/playbook.css">
+</head>
+<body>
+  <nav class="toolbar" aria-label="Playbook actions"><a href="/">Back to the assistant</a><a class="solid" href="/playbook.pdf">Download PDF</a></nav>
+  <main>
+<section class="page cover" id="p1">
+  <img class="cover-logo" src="/assets/brand/lockup-dark.svg" alt="{{brand.name}}">
+  <div class="cover-art" aria-hidden="true"><img src="/assets/brand/mark.svg" alt=""></div>
+  <p class="cover-kicker">{{brand.descriptor}}</p>
+  <h1>Quality Playbook</h1>
+  <p class="cover-tag">{{brand.tagline}}</p>
+  <div class="cover-foot">
+    <div><p class="c-label">Created by</p><p class="c-name">{{brand.owner}}</p><p class="c-title">{{brand.owner_title}}</p></div>
+    <p class="cover-meta">{{brand.edition}}<br>Sample project on synthetic data. Not legal advice.</p>
+  </div>
+</section>
+<section class="page" id="p2" aria-labelledby="h2">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h2">Contents</h2>
+  <div class="body"><ol class="toc"><li><a href="#p3"><span>Executive summary</span><b>3</b></a></li><li><a href="#p4"><span>Product</span><b>4</b></a></li><li><a href="#p5"><span>Workspace design</span><b>5</b></a></li><li><a href="#p6"><span>Brand system</span><b>6</b></a></li><li><a href="#p7"><span>Architecture</span><b>7</b></a></li><li><a href="#p8"><span>From notebook to product</span><b>8</b></a></li><li><a href="#p9"><span>Findings: policy and product</span><b>9</b></a></li><li><a href="#p10"><span>Test strategy</span><b>10</b></a></li><li><a href="#p11"><span>Evaluation results</span><b>11</b></a></li><li><a href="#p12"><span>Responsible AI and guardrails</span><b>12</b></a></li><li><a href="#p13"><span>Security and privacy</span><b>13</b></a></li><li><a href="#p14"><span>Accessibility and readiness</span><b>14</b></a></li><li><a href="#p15"><span>Runbook and cost</span><b>15</b></a></li><li><a href="#p16"><span>Roadmap</span><b>16</b></a></li></ol><p class="small">Built from a bootcamp workshop, with AI assistance. Scores are generated from the recorded evaluation files in the project.</p></div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>2 / 16</span></footer>
+</section>
+<section class="page" id="p3" aria-labelledby="h3">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h3">Executive summary</h2>
+  <div class="body">
+<p class="lead">{{brand.name}} turns a workshop notebook into a local HR policy assistant that shows the clause and page behind each answer. It is ready to demonstrate. It is not ready for real employees.</p>
+<p>Parts of this playbook describe the 28 November release, before the signed-in leave records agent was added, and the README describes the current build.</p>
+<div class="verdicts">
+  <div class="verdict go"><p class="v-label">Local demo</p><p class="v-value">GO</p><p>Labelled as a sample, on synthetic data.</p></div>
+  <div class="verdict cond"><p class="v-label">Internal pilot</p><p class="v-value">CONDITIONAL</p><p>After the retrieval, privacy and ownership gaps close.</p></div>
+  <div class="verdict no"><p class="v-label">Production</p><p class="v-value">NO-GO</p><p>No sign-in, audit trail or security review.</p></div>
+</div>
+<div class="metrics">
+  <div><strong>121</strong><span>automated tests in the suite</span></div>
+  <div><strong>14/23</strong><span>unseen questions passed</span></div>
+  <div><strong>2</strong><span>unseen off-policy questions wrongly answered, of 8</span></div>
+  <div><strong>39/39</strong><span>colour pairs meet the contrast target</span></div>
+</div>
+<h3>What the evidence says</h3>
+<ul>
+  <li>Questions used for tuning pass completely (26 of 26 and 16 of 16). Those scores overstate real performance.</li>
+  <li>On questions written before the final redesign and run once after it, the engine passed 14 of 23. Answerable questions: 8 of 14.</li>
+  <li>Of the 9 misses on that set: 4 were refused, 2 showed another clause, 2 off-policy questions were answered and 1 should have asked for detail. This is why the app labels results as the closest clause and keeps the source one click away.</li>
+</ul>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>3 / 16</span></footer>
+</section>
+<section class="page" id="p4" aria-labelledby="h4">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h4">Product</h2>
+  <div class="body">
+<p class="lead">Employees ask about leave in plain English. The assistant finds the clause, shows it with its page number, and says so when it finds nothing.</p>
+<h3>Who it serves</h3>
+<table class=""><thead><tr><th scope="col">Person</th><th scope="col">Need</th><th scope="col">What the product gives</th></tr></thead><tbody><tr><td>Employee</td><td>A quick, correct leave answer</td><td>Clause wording, page, notice planner</td></tr><tr><td>People and Culture</td><td>Fewer repeat questions without invented rules</td><td>Fixed refusal line that points back to HR</td></tr><tr><td>Quality lead</td><td>Evidence before release</td><td>Question sets, tests, findings register, release gates</td></tr></tbody></table>
+<h3>What it does and does not do</h3>
+<div class="two">
+  <div class="panel ok"><h4>Does</h4><ul>
+    <li>Answers from one policy: ContextIQ-HR-POL-001 version 2.0</li>
+    <li>Quotes clauses word for word by default</li>
+    <li>Names clause and page on every policy answer</li>
+    <li>Usually asks which leave type when a question is vague</li>
+    <li>Calculates annual leave notice dates with fixed rules</li>
+    <li>Optionally rewords answers with an AI model, then checks them</li>
+  </ul></div>
+  <div class="panel warn"><h4>Does not</h4><ul>
+    <li>Give legal advice or interpret contracts</li>
+    <li>Know your leave balance or submit requests</li>
+    <li>Account for public holidays in date planning</li>
+    <li>Support Arabic or other languages yet</li>
+    <li>Authenticate users or keep an audit trail</li>
+    <li>Understand every paraphrase (see evaluation)</li>
+  </ul></div>
+</div>
+<h3>Experience principles</h3>
+<ul>
+  <li>Proof before polish: the source is one click away from every answer.</li>
+  <li>Fail safely: refusing is better than guessing.</li>
+  <li>Cost stays visible: AI wording is off until the user switches it on.</li>
+</ul>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>4 / 16</span></footer>
+</section>
+<section class="page" id="p5" aria-labelledby="h5">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h5">Workspace design</h2>
+  <div class="body">
+<p class="lead">This release puts each answer beside its proof. AI wording behaviour was tested against a local stub only, never a live model.</p>
+<table class=""><thead><tr><th scope="col">Area</th><th scope="col">What it does</th></tr></thead><tbody><tr><td>Workspace</td><td>Question and answer next to an evidence panel: cited clause, page, document details and a link to the source PDF</td></tr><tr><td>Knowledge sources</td><td>The indexed policy, its version and checksum status, page and clause counts, and the clause list. No upload, embeddings or vector store</td></tr><tr><td>AI Quality &amp; Trust</td><td>Recorded results by question set, the first unseen run, failed cases, contrast results and capability status. States that no human evaluation exists</td></tr><tr><td>Settings</td><td>User preferences in one place. AI wording stays off until the user switches it on</td></tr><tr><td>Stage trace</td><td>Retrieve, gate, generate and validate, each with status and time, plus the gate reason and check results</td></tr><tr><td>Streaming progress</td><td>Stages are reported as the work happens, with no artificial delay, under the same guards and rate limit as a normal question</td></tr><tr><td>Stricter AI reply checks</td><td>Citation, character, link, clause and page reference, figure, negative wording and word-use checks against the cited clauses. Each reports pass, fail or not run; a reply that fails is replaced with policy wording</td></tr></tbody></table>
+<h3>Stated limits</h3>
+<div class="two">
+  <div class="panel ok"><h4>What the checks are for</h4><ul>
+    <li>Catch some missing or unknown citations and some invented figures</li>
+    <li>Show the reader which stage ran, failed or was skipped</li>
+    <li>Keep the evidence next to the answer for a person to verify</li>
+  </ul></div>
+  <div class="panel warn"><h4>What they cannot show</h4><ul>
+    <li>That every invented figure is caught; some can pass</li>
+    <li>That a genuine figure, eligibility rule or approver is applied correctly</li>
+    <li>Accuracy: a retrieval score only ranks clauses</li>
+    <li>Meaning in general, or human judgement: automated checks are not human evaluation</li>
+  </ul></div>
+</div>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>5 / 16</span></footer>
+</section>
+<section class="page" id="p6" aria-labelledby="h6">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h6">Brand system</h2>
+  <div class="body">
+<div class="brand-hero"><img src="/assets/brand/lockup-dark.svg" alt="{{brand.name}} logo on navy"></div>
+<div class="brand-hero light"><img src="/assets/brand/lockup-light.svg" alt="{{brand.name}} logo on ivory"></div>
+<div class="two">
+  <div><h3>Idea</h3><p>Layers of context around a single answer. The outer gold arc is the whole policy, the inner ivory arc is the relevant clause, and the teal point is the answer. The two arcs also read as the C in Context.</p>
+  <h3>Voice</h3><p>Calm, plain and specific. Cite the clause. Admit gaps. No hype.</p></div>
+  <div><h3>Tagline</h3><p class="tagline">{{brand.tagline}}</p>
+  <h3>Type</h3><p class="type-serif">Lora for headings</p><p>Inter for interface and body text. Both are bundled under the SIL Open Font License.</p></div>
+</div>
+<h3>Colour</h3>
+<div class="swatches">
+  <div class="sw navy"><span>Navy</span><small>#0C1B33</small></div>
+  <div class="sw gold"><span>Gold</span><small>#D4AF63</small></div>
+  <div class="sw deep"><span>Deep gold</span><small>#7A5C1E</small></div>
+  <div class="sw ivory"><span>Ivory</span><small>#F6F2EA</small></div>
+  <div class="sw teal"><span>Teal</span><small>#5EEAD4</small></div>
+</div>
+<p class="small">The logo files also use #8A6A22 (gold lettering on light backgrounds) and #F4EFE4 (ivory on navy).</p>
+<h3>Use</h3>
+<ul>
+  <li>Use the dark lockup on navy and the light lockup on ivory or white. Keep clear space of half the mark around it.</li>
+  <li>Gold #D4AF63 is for navy backgrounds. For small text on light backgrounds use deep gold.</li>
+  <li>The name has not been trademark or domain cleared. Treat the identity as provisional until it is.</li>
+</ul>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>6 / 16</span></footer>
+</section>
+<section class="page" id="p7" aria-labelledby="h7">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h7">Architecture</h2>
+  <div class="body"><svg class="diagram" viewBox="0 0 680 470" role="img" aria-label="Browser talks to a local server, which uses the assistant, the policy data and the planner. An optional call goes to OpenRouter."><defs><marker id="head" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0 L10 5 L0 10 Z" fill="#0F766E"/></marker></defs><rect x="4" y="4" width="672" height="362" rx="16" fill="#F8F5EF" stroke="#D8CCB0"/><text x="20" y="28" class="d-zone" fill="#7A5C1E">YOUR COMPUTER (127.0.0.1)</text><rect x="20" y="46" width="190" height="92" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="34" y="70" class="d-title" fill="#0C1B33">Browser</text><text x="34" y="89" class="d-text" fill="#47526A">Workspace and evidence</text><text x="34" y="105" class="d-text" fill="#47526A">Text inserted safely</text><text x="34" y="121" class="d-text" fill="#47526A">Strict content policy</text><rect x="245" y="46" width="190" height="92" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="259" y="70" class="d-title" fill="#0C1B33">Local server</text><text x="259" y="89" class="d-text" fill="#47526A">Host and origin checks</text><text x="259" y="105" class="d-text" fill="#47526A">Size and rate limits</text><text x="259" y="121" class="d-text" fill="#47526A">No question logging</text><rect x="470" y="46" width="190" height="92" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="484" y="70" class="d-title" fill="#0C1B33">Notice planner</text><text x="484" y="89" class="d-text" fill="#47526A">Fixed rules from</text><text x="484" y="105" class="d-text" fill="#47526A">sections 3.3 to 3.5</text><text x="484" y="121" class="d-text" fill="#47526A">No AI involved</text><rect x="20" y="184" width="190" height="76" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="34" y="208" class="d-title" fill="#0C1B33">1. Clean the question</text><text x="34" y="227" class="d-text" fill="#47526A">Length and control</text><text x="34" y="243" class="d-text" fill="#47526A">character checks</text><rect x="245" y="184" width="190" height="76" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="259" y="208" class="d-title" fill="#0C1B33">2. Find clauses</text><text x="259" y="227" class="d-text" fill="#47526A">Keyword ranking (BM25)</text><text x="259" y="243" class="d-text" fill="#47526A">plus topic and synonym map</text><rect x="470" y="184" width="190" height="76" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="484" y="208" class="d-title" fill="#0C1B33">3. Gate</text><text x="484" y="227" class="d-text" fill="#47526A">Answer, ask for detail,</text><text x="484" y="243" class="d-text" fill="#47526A">or return the fixed refusal</text><rect x="20" y="282" width="190" height="70" rx="10" fill="#0C1B33" stroke="#C9A45C" stroke-width="1.4"/><text x="34" y="306" class="d-title" fill="#F8F5EF">Policy data</text><text x="34" y="325" class="d-text" fill="#C6CEDF">42 clauses with pages,</text><text x="34" y="341" class="d-text" fill="#C6CEDF">built from the PDF</text><rect x="245" y="282" width="190" height="70" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="259" y="306" class="d-title" fill="#0C1B33">4a. Policy text answer</text><text x="259" y="325" class="d-text" fill="#47526A">Default. Word for word.</text><text x="259" y="341" class="d-text" fill="#47526A">No network, no cost</text><rect x="470" y="282" width="190" height="70" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4"/><text x="484" y="306" class="d-title" fill="#0C1B33">4b. Output checks</text><text x="484" y="325" class="d-text" fill="#47526A">Citation and figure checks,</text><text x="484" y="341" class="d-text" fill="#47526A">else show policy text</text><rect x="470" y="390" width="190" height="70" rx="10" fill="#FFFFFF" stroke="#C9A45C" stroke-width="1.4" stroke-dasharray="6 5"/><text x="484" y="414" class="d-title" fill="#0C1B33">OpenRouter (optional)</text><text x="484" y="433" class="d-text" fill="#47526A">Only when AI wording is</text><text x="484" y="449" class="d-text" fill="#47526A">on and the gate passes</text><path d="M210 92 H243" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)"/><path d="M435 92 H468" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)"/><path d="M340 138 V158 H115 V182" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)"/><path d="M210 222 H243" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)"/><path d="M435 222 H468" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)"/><path d="M210 316 H226 V248 H243" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)"/><path d="M565 260 V270 H340 V280" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)"/><path d="M600 352 V388" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)" stroke-dasharray="6 5"/><path d="M540 390 V354" fill="none" stroke="#0F766E" stroke-width="2" marker-end="url(#head)" stroke-dasharray="6 5"/></svg><table class="compact"><thead><tr><th scope="col">Decision</th><th scope="col">Why</th><th scope="col">Trade-off</th></tr></thead><tbody><tr><td>Standard library only, written for Python 3.9+</td><td>Runs without installing packages</td><td>3.9 is grammar-checked only; its runtime is untested</td></tr><tr><td>Keyword ranking instead of embeddings</td><td>Offline, free, repeatable</td><td>Weaker on paraphrases</td></tr><tr><td>Refusal gate in front of the model</td><td>Rejected questions never reach a paid model</td><td>Some off-policy questions pass it; a refused one gets no AI wording</td></tr><tr><td>Bound to 127.0.0.1, not configurable</td><td>There is no sign-in</td><td>Colleagues cannot open it over the network</td></tr><tr><td>Clause-level data with page numbers</td><td>Citations come from data, not from the model</td><td>Data must be rebuilt when the policy changes</td></tr></tbody></table></div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>7 / 16</span></footer>
+</section>
+<section class="page" id="p8" aria-labelledby="h8">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h8">From notebook to product</h2>
+  <div class="body">
+<p class="lead">The Day 2 workshop notebook proves the idea. These changes make it something you can hand to someone else.</p>
+<table class=""><thead><tr><th scope="col">Area</th><th scope="col">This edition</th></tr></thead><tbody><tr><td>Interface</td><td>Purpose-built web interface, light and dark</td></tr><tr><td>Access</td><td>This computer only</td></tr><tr><td>Search</td><td>42 clauses with pages, keyword and topic ranking</td></tr><tr><td>Answer</td><td>Policy wording by default, AI wording optional</td></tr><tr><td>Citations</td><td>Attached from the data</td></tr><tr><td>Refusal</td><td>Code gate plus a fixed line; model may also refuse</td></tr><tr><td>Model output</td><td>Citation and figure checks with fallback; limits apply</td></tr><tr><td>Cost control</td><td>Off by default, 350 token cap, 50 call session cap</td></tr><tr><td>Quality</td><td>121 automated tests and a 65 question golden set</td></tr><tr><td>Added</td><td>Deterministic notice planner and policy summary</td></tr></tbody></table>
+<h3>Embedding search, tested</h3>
+<p>Tested on 30 November 2026 on the latest question set (14 answerable questions): embedding search over whole clauses put the right clause first for 12, keyword search for 10. A gap that small is within noise, and a similarity cut-off alone was not a safe refusal rule (eval/EMBEDDINGS.md). The app still uses keyword search.</p>
+
+<h3>Attribution</h3>
+<p>The workshop, its notebook and the synthetic policy belong to the bootcamp provider, named in NOTICE.md. This edition is a derivative learning project built by {{brand.owner}} with AI assistance.</p>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>8 / 16</span></footer>
+</section>
+<section class="page" id="p9" aria-labelledby="h9">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h9">Findings: policy and product</h2>
+  <div class="body">
+<h3>Policy document (for the policy owner)</h3>
+<table class="compact findings"><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Finding</th></tr></thead><tbody><tr><td>P-01</td><td><span class="chip amber">Medium</span></td><td>Section 1 sends readers to “section 4.4” for further sick leave. No 4.4 exists; the rule is in 5.4.</td></tr><tr><td>P-02</td><td><span class="chip amber">Medium</span></td><td>Section 1 bereavement leaves out grandchild, which section 8.1 includes.</td></tr><tr><td>P-03</td><td><span class="chip amber">Medium</span></td><td>Half days are allowed (3.3) but the notice table (3.4) has no band for 2.5 or 9.5 days, or under 1.</td></tr><tr><td>P-04</td><td><span class="chip amber">Medium</span></td><td>Section 1 states notice or evidence rules for parental, paternity and unpaid leave that the detailed clauses do not repeat. Precedence is not defined.</td></tr><tr><td>P-05</td><td><span class="chip grey">Low</span></td><td>Probation is referred to but never defined.</td></tr><tr><td>P-06</td><td><span class="chip grey">Low</span></td><td>Fixed in this copy: Section 12 named an earlier assistant. It now says ContextIQ bot.</td></tr></tbody></table>
+<h3>Product defects open in this edition</h3>
+<table class="compact findings"><thead><tr><th scope="col">ID</th><th scope="col">Severity</th><th scope="col">Defect</th><th scope="col">Evidence</th></tr></thead><tbody><tr><td>C-01</td><td><span class="chip amber">Medium</span></td><td>Some paraphrased questions are refused</td><td>N05, N08, N09, N10</td></tr><tr><td>C-02</td><td><span class="chip amber">Medium</span></td><td>Some questions show a different clause from the expected one</td><td>N06, N12</td></tr><tr><td>C-03</td><td><span class="chip amber">Medium</span></td><td>Some off-policy questions show a loosely related clause</td><td>N16, N21</td></tr><tr><td>C-04</td><td><span class="chip grey">Low</span></td><td>A vague question can be answered instead of clarified</td><td>N23</td></tr><tr><td>C-05</td><td><span class="chip amber">Medium</span></td><td>The figure check misses some invented figures and cannot tell whether a genuine one is applied correctly</td><td>Stated limit</td></tr><tr><td>C-06</td><td><span class="chip amber">Medium</span></td><td>AI wording has not been run against the live service in this edition</td><td>Tested with a stand-in only</td></tr></tbody></table></div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>9 / 16</span></footer>
+</section>
+<section class="page" id="p10" aria-labelledby="h10">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h10">Test strategy</h2>
+  <div class="body"><table class=""><thead><tr><th scope="col">Layer</th><th scope="col">What it protects</th><th scope="col">Tests</th></tr></thead><tbody><tr><td>test_assistant</td><td>Retrieval, answers, model guardrails</td><td>44</td></tr><tr><td>test_llm</td><td>Model client, failures, settings, key handling</td><td>14</td></tr><tr><td>test_planner</td><td>Notice rules and input boundaries</td><td>11</td></tr><tr><td>test_project</td><td>Data against PDF, score floors, contrast, layout rules, hygiene</td><td>18</td></tr><tr><td>test_server</td><td>Pages, API, security controls, logging</td><td>34</td></tr><tr><td><strong>Total</strong></td><td></td><td><strong>121</strong></td></tr></tbody></table>
+<h3>Approach</h3>
+<ul>
+  <li><strong>Facts are checked against the source.</strong> Each stored clause must appear on its cited PDF page, and key figures are asserted.</li>
+  <li><strong>Failure paths come first.</strong> Invented figures, missing or unknown citations, service errors, redirects, oversized and cross-site requests.</li>
+  <li><strong>No paid calls in tests.</strong> The model client runs against a local stand-in server.</li>
+  <li><strong>Score floors.</strong> The build fails if a change lowers the recorded question-set results.</li>
+  <li><strong>Known skip.</strong> The PDF page test is skipped on machines without <code>pdftotext</code>. A pass there does not confirm page numbers.</li>
+</ul>
+<h3>Release gates for the next version</h3>
+<table class="compact"><thead><tr><th scope="col">Gate</th><th scope="col">Threshold proposed for pilot</th></tr></thead><tbody><tr><td>Independent question set (written by someone else)</td><td>At least 100 questions</td></tr><tr><td>Correct clause on answerable questions</td><td>90% or higher</td></tr><tr><td>Off-policy questions wrongly answered</td><td>2% or lower</td></tr><tr><td>AI wording: unsupported claims in human review</td><td>None in the reviewed sample</td></tr><tr><td>Automated and manual accessibility check</td><td>No serious issues open</td></tr><tr><td>Security and privacy review</td><td>Signed off</td></tr></tbody></table>
+<p class="small">These thresholds are proposals for the owner to agree, not industry standards.</p>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>10 / 16</span></footer>
+</section>
+<section class="page" id="p11" aria-labelledby="h11">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h11">Evaluation results</h2>
+  <div class="body">
+<p>All questions were written by the builder, so none of these sets is independent. A pass on an answerable question needs the expected clause cited first and the key wording in the answer.</p>
+<table class="compact"><thead><tr><th scope="col">Run</th><th scope="col">Overall</th><th scope="col">Answerable</th><th scope="col">Refusals</th><th scope="col">False answers</th><th scope="col">Status</th></tr></thead><tbody><tr><td>Set 1, first run</td><td>4/16</td><td>0/12</td><td>4/4</td><td>0</td><td>Unseen. Exposed over-refusal.</td></tr><tr><td>Development set, final</td><td>26/26</td><td>19/19</td><td>6/6</td><td>0</td><td>Used for tuning</td></tr><tr><td>Set 1, final</td><td>16/16</td><td>12/12</td><td>4/4</td><td>0</td><td>Regression only</td></tr><tr><td><strong>Set 2, final</strong></td><td>14/23</td><td>8/14</td><td>6/8</td><td>2</td><td><strong>Best estimate</strong></td></tr></tbody></table>
+<p>The first unseen run passed 0 of 12 answerable questions: 11 were refused and 1 cited the wrong clause (H07). Ordinary phrasing contains words a policy never uses, and the gate punished them. The gate was redesigned to recognise named subjects. Set 2 was written before that change.</p>
+<p class="small">After the set 2 run, only the list of extra sources shown under an answer was tightened. Pass and fail results and cited clauses were identical on rerun; the count of set 2 cases with an expected clause among the listed sources moved from 9 to 8. Retrieval was not changed for the later trace and reply check work, and the recorded results were re-run on the final code and match.</p>
+<p class="small"><strong>Chunking study</strong> (eval/CHUNKING.md): 57 settings compared with one keyword scorer. One chunk per clause with no overlap was kept; the best alternative differed within noise. The AI wording step now receives three clauses instead of four, with the same hit count on these sets. That study used keyword scoring only; embeddings were tested separately (eval/EMBEDDINGS.md).</p>
+<h3>Every failed case in the shipped engine</h3>
+<table class="compact"><thead><tr><th scope="col">ID</th><th scope="col">Question</th><th scope="col">Result</th><th scope="col">Clause shown</th></tr></thead><tbody><tr><td>N05</td><td>Can leftover days from this year be used in April?</td><td>Refused</td><td>none</td></tr><tr><td>N06</td><td>How early should I request two weeks off?</td><td>Answered</td><td>§3.5</td></tr><tr><td>N08</td><td>Is a doctor&#x27;s certificate needed if I&#x27;m out for three days?</td><td>Refused</td><td>none</td></tr><tr><td>N09</td><td>Can my manager force me to cancel approved leave?</td><td>Refused</td><td>none</td></tr><tr><td>N10</td><td>What happens to my balance if I cancel leave that was already approved?</td><td>Refused</td><td>none</td></tr><tr><td>N12</td><td>Which dates does the leave year run?</td><td>Answered</td><td>§10</td></tr><tr><td>N16</td><td>How do I get a salary certificate?</td><td>Answered</td><td>§3.1</td></tr><tr><td>N21</td><td>Who is the CEO of ContextIQ?</td><td>Answered</td><td>§3.3</td></tr><tr><td>N23</td><td>How much time off can I take?</td><td>Answered</td><td>§3.1</td></tr></tbody></table></div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>11 / 16</span></footer>
+</section>
+<section class="page" id="p12" aria-labelledby="h12">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h12">Responsible AI and guardrails</h2>
+  <div class="body">
+<div class="flow">
+  <div><span>1</span><h4>Input</h4><p>Length limit of 500 characters, control characters removed.</p></div>
+  <div><span>2</span><h4>Gate</h4><p>Questions rejected by the gate never reach a model; some off-policy ones pass the gate.</p></div>
+  <div><span>3</span><h4>Prompt</h4><p>Answer only from supplied excerpts, cite tags, ignore instructions inside the question.</p></div>
+  <div><span>4</span><h4>Verify</h4><p>Compares citations, references, figures and wording with the cited clauses.</p></div>
+  <div><span>5</span><h4>Fallback</h4><p>Most model failures show the policy wording and say why.</p></div>
+</div>
+<h3>Known limits</h3>
+<ul>
+  <li>The figure check catches some invented figures; others can pass. It does not catch a real number used in the wrong rule.</li>
+  <li>Wording and negation checks compare words, not meaning. A reply can pass and still misstate eligibility or an approver.</li>
+  <li>The checks are strict on purpose, so some acceptable replies will fall back to policy wording.</li>
+  <li>Prompt injection is reduced by the gate and prompt, not eliminated.</li>
+  <li>Model behaviour can change with model updates. Re-run the question sets after any change.</li>
+</ul>
+<p class="small">This page and Workspace design describe the reply checks as designed. The release owner verifies them before release.</p>
+<h3>Human oversight</h3>
+<p>The answer carries its source so a person can verify it. Decisions about leave stay with the line manager and People and Culture. The policy states that greater benefits under a contract or UAE Labour Law prevail.</p>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>12 / 16</span></footer>
+</section>
+<section class="page" id="p13" aria-labelledby="h13">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h13">Security and privacy</h2>
+  <div class="body"><table class="compact"><thead><tr><th scope="col">Risk</th><th scope="col">Control in this edition</th></tr></thead><tbody><tr><td>Others on the network open the app</td><td>Listens on 127.0.0.1 only</td></tr><tr><td>A website calls the local app (CSRF, DNS rebinding)</td><td>Host and Origin allow lists, JSON only, no cross-site requests</td></tr><tr><td>Script injection</td><td>Strict content security policy; text inserted without HTML parsing</td></tr><tr><td>Reading project files through the web server</td><td>Only files listed at start-up are served</td></tr><tr><td>Flooding or oversized requests</td><td>30 a minute, applied only to POST /api/ask, /api/ask/stream and /api/notice; 4 KB bodies; socket timeout</td></tr><tr><td>API key exposure</td><td>Read from .env or environment, never sent to the browser or logged</td></tr><tr><td>Key sent to the wrong host</td><td>OpenRouter or local addresses only; redirects refused</td></tr><tr><td>Unexpected spend</td><td>Off by default, call cap and token cap</td></tr><tr><td>Question text in logs</td><td>Logs hold method, path and status only</td></tr></tbody></table>
+<h3>Data flow</h3>
+<p>In policy text mode nothing leaves the computer. With AI wording on, the question and up to three policy excerpts go to OpenRouter and the model provider under their terms. Do not type personal or health details.</p>
+<h3>Not covered</h3>
+<ul>
+  <li>No sign-in, roles, audit log or central monitoring.</li>
+  <li>No HTTPS on the local app. The optional OpenRouter call uses HTTPS.</li>
+  <li>No penetration test or third-party review.</li>
+  <li>No data protection assessment. Before real employee data is processed, assess duties under the UAE Personal Data Protection Law (Federal Decree-Law No. 45 of 2021) and any free zone rules with qualified counsel.</li>
+</ul>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>13 / 16</span></footer>
+</section>
+<section class="page" id="p14" aria-labelledby="h14">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h14">Accessibility and readiness</h2>
+  <div class="body">
+<p><strong>Measured:</strong> 39 of 39 colour pairs meet their target across both themes. Lowest text ratio 5.66:1 (target 4.5:1). Closest to its target: input border on card at 4.02:1 against 3.0:1.</p>
+<p><strong>Checked in headless Chrome:</strong> 19 screen sizes from 320x568 to 2560x1300 with no sideways scroll, a pinned footer, focus kept in the question box after asking and no looping animation. The question box is visible on load on screens taller than 520 pixels. Keyboard focus stayed clear of the fixed bars at five sizes.</p>
+<p><strong>Not tested:</strong> screen readers, automated rule scanning, zoom to 400%, testing with disabled users. No conformance claim is made.</p>
+<h3>Readiness scorecard</h3>
+<table class="compact"><thead><tr><th scope="col">Area</th><th scope="col">Rating</th><th scope="col">Basis</th></tr></thead><tbody><tr><td>Citations</td><td><span class="chip green">Green</span></td><td>Every answered response carries clause and page; tested</td></tr><tr><td>Local security</td><td><span class="chip green">Green</span></td><td>Controls tested for a single local user</td></tr><tr><td>Answer quality</td><td><span class="chip amber">Amber</span></td><td>14 of 23 on the unseen set</td></tr><tr><td>Refusal safety</td><td><span class="chip amber">Amber</span></td><td>6 of 8 unseen off-policy questions refused</td></tr><tr><td>Accessibility</td><td><span class="chip amber">Amber</span></td><td>Contrast measured; no assistive technology testing</td></tr><tr><td>Policy content</td><td><span class="chip amber">Amber</span></td><td>Synthetic document with five open findings</td></tr><tr><td>AI wording</td><td><span class="chip grey">Unverified</span></td><td>Not run against the live service</td></tr><tr><td>Sign-in and audit</td><td><span class="chip red">Red</span></td><td>Absent</td></tr><tr><td>Privacy</td><td><span class="chip red">Red</span></td><td>No assessment</td></tr><tr><td>Brand and content rights</td><td><span class="chip red">Red</span></td><td>Name not cleared; policy permission needed</td></tr></tbody></table></div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>14 / 16</span></footer>
+</section>
+<section class="page" id="p15" aria-labelledby="h15">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h15">Runbook and cost</h2>
+  <div class="body">
+<h3>Start</h3>
+<ul class="commands">
+  <li><span>Windows</span><code>double-click start.bat</code></li>
+  <li><span>macOS or Linux</span><code>python3 run.py</code></li>
+  <li><span>Open</span><code>http://127.0.0.1:8000</code></li>
+  <li><span>Test</span><code>python -m unittest discover -s tests -t .</code></li>
+  <li><span>Questions</span><code>python tools/evaluate.py</code></li>
+</ul>
+<h3>Optional AI wording</h3>
+<ol>
+  <li>Copy <code>.env.example</code> to <code>.env</code> and add your OpenRouter key. Never commit or share that file.</li>
+  <li>Run <code>python run.py --check</code>. It sends one paid question and reports the result.</li>
+  <li>Start the app and switch on AI wording.</li>
+</ol>
+<h3>Troubleshooting</h3>
+<table class="compact"><thead><tr><th scope="col">Symptom</th><th scope="col">Action</th></tr></thead><tbody><tr><td>Port already in use</td><td>The app tries 8000 to 8010, or pass --port</td></tr><tr><td>“API key was rejected”</td><td>Check the key on OpenRouter; use an OpenRouter key</td></tr><tr><td>“Insufficient credit”</td><td>Check balance and the key’s spending limit on OpenRouter</td></tr><tr><td>Policy changed</td><td>Replace the PDF, update the section list, run tools/build_policy.py, rerun tests</td></tr><tr><td>New name or tagline</td><td>Edit data/brand.json, then run the brand, playbook and export tools</td></tr></tbody></table>
+<h3>Cost estimate</h3>
+<p>Policy text mode has no API cost. For AI wording, assuming about 1,000 input and 150 output tokens per question, at the GPT-5.4 Mini rates seen on OpenRouter in November 2026 (US$0.75 and US$4.50 per million), one question costs about <strong>US$0.0014</strong>, or about US$1.43 per 1,000. This is an estimate, not a measurement. Confirm current rates before budgeting.</p>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>15 / 16</span></footer>
+</section>
+<section class="page" id="p16" aria-labelledby="h16">
+  <header class="run"><span class="run-brand"><img src="/assets/brand/mark.svg" alt="">{{brand.name}}</span><span>Quality playbook</span></header>
+  <h2 id="h16">Roadmap</h2>
+  <div class="body"><table class="compact"><thead><tr><th scope="col">Horizon</th><th scope="col">Work</th><th scope="col">Exit evidence</th></tr></thead><tbody><tr><td>Next</td><td>Independent question set; hybrid keyword and embedding search; fix C-01 to C-04</td><td>Pilot gates met</td></tr><tr><td>Next</td><td>Live AI evaluation with human review</td><td>Reviewed sample, no unsupported claims</td></tr><tr><td>Pilot</td><td>Sign-in, roles, audit log, hosting, privacy assessment</td><td>Security and privacy sign-off</td></tr><tr><td>Pilot</td><td>Customer’s own approved policy, with version control</td><td>Policy owner accepts answers</td></tr><tr><td>Later</td><td>Arabic questions and answers, reviewed by native speakers</td><td>Bilingual question set passes</td></tr><tr><td>Later</td><td>HR system link for balances and requests</td><td>Integration and access tests</td></tr></tbody></table>
+<div class="closing">
+  <img src="/assets/brand/mark.svg" alt="">
+  <p class="c-label">Created by</p>
+  <p class="c-name">{{brand.owner}}</p>
+  <p class="c-title">{{brand.owner_title}}</p>
+  <p class="c-tag">{{brand.tagline}}</p>
+</div>
+</div>
+  <footer class="run"><span>Created by {{brand.owner}}</span><span>16 / 16</span></footer>
+</section>
+  </main>
+</body>
+</html>

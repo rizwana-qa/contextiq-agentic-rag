@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>{{brand.name}} | {{brand.descriptor}}</title>
+  <meta name="description" content="{{brand.tagline}}">
+  <link rel="icon" href="/assets/brand/mark.svg" type="image/svg+xml">
+  <link rel="apple-touch-icon" href="/assets/brand/apple-touch-180.png">
+  <link rel="stylesheet" href="/assets/app.css">
+  <script src="/assets/theme.js"></script>
+  <script src="/assets/app.js" defer></script>
+</head>
+<body data-view="workspace">
+  <a class="skip" href="#question" id="skip">Skip to the question box</a>
+
+  <header class="topbar">
+    <a class="brand" href="#/workspace" aria-label="{{brand.name}} home">
+      <img src="/assets/brand/mark.svg" width="36" height="36" alt="">
+      <span class="wordmark"><span>{{brand.wordmark_lead}}</span><b>{{brand.wordmark_accent}}</b></span>
+    </a>
+    <span class="descriptor">{{brand.descriptor}}</span>
+    <p class="pill" id="status" data-state="ready">Connecting</p>
+    <button type="button" id="theme-toggle" class="ghost">Dark mode</button>
+  </header>
+
+  <nav class="rail" aria-label="Main">
+    <a href="#/workspace" data-nav="workspace" aria-current="page">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 5h16v11H10l-5 4v-4H4z"/></svg>
+      <span class="long">Workspace</span><span class="short">Ask</span>
+    </a>
+    <a href="#/knowledge" data-nav="knowledge">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M6 3h9l4 4v14H6zM15 3v4h4M9 12h7M9 16h7"/></svg>
+      <span class="long">Knowledge sources</span><span class="short">Sources</span>
+    </a>
+    <a href="#/quality" data-nav="quality">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M12 3l8 3v6c0 5-3.500 7.500-8 9-4.500-1.500-8-4-8-9V6zM8.500 12l2.500 2.500 4.500-5"/></svg>
+      <span class="long">AI Quality &amp; Trust</span><span class="short">Quality</span>
+    </a>
+    <a href="#/settings" data-nav="settings">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path d="M4 7h10M18 7h2M4 17h2M10 17h10"/><circle cx="16" cy="7" r="2"/><circle cx="8" cy="17" r="2"/></svg>
+      <span class="long">Settings</span><span class="short">Settings</span>
+    </a>
+    <a href="/playbook" class="rail-extra"><span>Quality playbook</span></a>
+    <p class="rail-note">{{brand.market_line}}. Local demo.</p>
+  </nav>
+
+  <main id="main">
+    <div class="view-head">
+      <h1 id="page-title" tabindex="-1">Policy workspace</h1>
+      <div class="view-tools" id="workspace-tools">
+        <a class="tab" href="#/workspace" data-tab="workspace" aria-current="true">Ask</a>
+        <a class="tab" href="#/planner" data-tab="planner">Notice planner</a>
+        <button type="button" class="quiet" id="clear-chat" hidden>Clear conversation</button>
+      </div>
+    </div>
+
+    <section id="view-workspace" class="view workspace" aria-label="Ask the policy">
+      <div class="conversation">
+        <div class="account">
+          <form id="signin-form" class="identity" novalidate>
+            <label for="employee">Demo sign-in, no password</label>
+            <select id="employee" autocomplete="off" aria-describedby="employee-note" disabled>
+              <option value="">Signed out</option>
+            </select>
+            <button type="submit" class="secondary" id="sign-in" disabled>Sign in</button>
+            <button type="button" class="quiet" id="sign-out" hidden>Sign out</button>
+            <button type="button" class="secondary" id="employees-retry" hidden>Retry sign-in list</button>
+            <p id="employee-note" class="hint">Checking demo sign-in</p>
+            <p id="session-error" class="form-error" role="alert"></p>
+          </form>
+          <section id="records" class="records" aria-label="Your leave balance" hidden></section>
+        </div>
+
+        <div id="welcome" class="welcome">
+          <p class="eyebrow">{{brand.market_line}}</p>
+          <p class="welcome-title">{{brand.tagline}}</p>
+          <p class="welcome-lede" id="welcome-lede">Ask about leave in plain English. Each policy answer shows its clause and page.</p>
+          <svg class="thread" viewBox="0 0 320 24" width="320" height="24" aria-hidden="true" focusable="false"><path d="M10 12H310"/><circle cx="10" cy="12" r="6"/><circle cx="160" cy="12" r="6"/><circle cx="310" cy="12" r="6"/></svg>
+          <p class="thread-labels" aria-hidden="true"><span>Question</span><span>Clause</span><span>Evidence</span></p>
+          <div class="starters" id="starters" role="group" aria-label="Suggested questions">
+            <button type="button" class="chip">How much notice do I need for 12 working days of leave?</button>
+            <button type="button" class="chip">My grandmother passed away. How many days do I get?</button>
+            <button type="button" class="chip">Can I cash out unused vacation days?</button>
+            <button type="button" class="chip">What is the dress code?</button>
+          </div>
+          <div class="starters" id="starters-own" role="group" aria-label="Suggested questions" hidden>
+            <button type="button" class="chip">How many annual leave days do I have left?</button>
+            <button type="button" class="chip">Show my leave requests</button>
+            <button type="button" class="chip">Can I take 10 days off in December?</button>
+            <button type="button" class="chip">How many days can I carry over?</button>
+          </div>
+        </div>
+
+        <div id="log" class="log" aria-label="Conversation"></div>
+
+        <div class="dock">
+          <form id="ask-form" class="composer" novalidate>
+            <label for="question" class="visually-hidden">Your question about the leave policy</label>
+            <textarea id="question" name="question" rows="2" placeholder="Ask a question about leave" aria-describedby="counter ask-error"></textarea>
+            <p id="ask-error" class="form-error" role="alert"></p>
+            <div class="composer-row">
+              <label class="switch">
+                <input type="checkbox" id="use-ai" disabled aria-describedby="ai-hint">
+                <span class="track" aria-hidden="true"></span>
+                <span id="ai-label">AI wording</span>
+              </label>
+              <span class="thinking" id="thinking" hidden>
+                <label for="effort">Thinking <span class="level">level</span></label>
+                <select id="effort" autocomplete="off" aria-describedby="effort-note" disabled>
+                  <option value="low">Low</option>
+                  <option value="medium">Medium</option>
+                  <option value="high">High</option>
+                </select>
+                <span id="effort-note" class="visually-hidden">Used only when AI answer is on.</span>
+              </span>
+              <button type="button" id="evidence-toggle" class="quiet" aria-expanded="false" aria-controls="evidence" hidden>Evidence</button>
+              <span id="counter" class="counter">0 / 500</span>
+              <button type="submit" id="ask-button" class="primary">Send</button>
+            </div>
+            <p id="ai-hint" class="hint">Checking availability</p>
+          </form>
+          <noscript><p class="notice">This assistant needs JavaScript.</p></noscript>
+        </div>
+      </div>
+
+      <aside id="evidence" class="evidence" aria-labelledby="evidence-title">
+        <div class="evidence-head">
+          <h2 id="evidence-title" tabindex="-1">Evidence</h2>
+          <button type="button" id="evidence-close" class="quiet">Close</button>
+        </div>
+        <div id="evidence-body">
+          <p class="hint">The cited clause, page, excerpt and automated checks appear here after you ask.</p>
+        </div>
+      </aside>
+    </section>
+
+    <section id="view-planner" class="view page-view" aria-label="Notice planner" hidden>
+      <div class="two-col">
+        <section class="card" aria-labelledby="planner-title">
+          <h2 id="planner-title">Notice planner</h2>
+          <p class="hint">Check when an annual leave request is due. This uses fixed rules, not AI.</p>
+          <form id="plan-form" class="planner" novalidate>
+            <label for="days">Working days of leave</label>
+            <input type="number" id="days" min="0.5" max="60" step="0.5" value="5" inputmode="decimal" required>
+            <label for="start">First day of leave <span class="optional">(optional)</span></label>
+            <input type="date" id="start">
+            <button type="submit" class="primary" id="plan-button">Check notice</button>
+          </form>
+          <p id="plan-error" class="form-error" role="alert"></p>
+          <div id="plan-result" aria-live="polite"></div>
+        </section>
+        <section class="card" aria-labelledby="glance-title">
+          <h2 id="glance-title">Entitlements at a glance</h2>
+          <p class="hint">Summary lines from section 1. Open the detailed clause for the full conditions.</p>
+          <ul id="glance" class="glance"></ul>
+        </section>
+      </div>
+      <section class="card how" aria-labelledby="how-title">
+        <h2 id="how-title">How it works</h2>
+        <ol class="steps">
+          <li><strong>Ask in plain English</strong><span>Type the question as you would ask a colleague in People and Culture.</span></li>
+          <li><strong>Find the clause</strong><span>Keyword search ranks policy clauses. If the policy does not cover a topic, the assistant aims to say so.</span></li>
+          <li><strong>Check the proof</strong><span>Open the cited clause and page before you act on it.</span></li>
+        </ol>
+      </section>
+    </section>
+
+    <section id="view-knowledge" class="view page-view" aria-label="Knowledge sources" hidden>
+      <div id="knowledge-body"></div>
+    </section>
+
+    <section id="view-quality" class="view page-view" aria-label="AI Quality and Trust" hidden>
+      <div id="quality-body"></div>
+    </section>
+
+    <section id="view-settings" class="view page-view" aria-label="Settings" hidden>
+      <div class="two-col">
+        <section class="card" aria-labelledby="set-theme">
+          <h2 id="set-theme">Appearance</h2>
+          <p id="theme-state" class="hint"></p>
+          <button type="button" id="theme-setting" class="secondary">Switch theme</button>
+        </section>
+        <section class="card" aria-labelledby="set-ai">
+          <h2 id="set-ai">AI wording</h2>
+          <p id="ai-state">Checking availability</p>
+          <button type="button" id="ai-refresh" class="secondary">Check again</button>
+          <h3>Add an API key</h3>
+          <p>Create a file named <code>.env</code> in the project folder with the line <code>OPENROUTER_API_KEY=your key</code>, then restart the app. Keys are never typed into this interface. AI wording sends your question and policy excerpts to the model provider and may cost money.</p>
+          <p>When you are signed in, an AI answer also sends your name, your recent questions and answers, and the leave records looked up for you.</p>
+        </section>
+        <section class="card" aria-labelledby="set-history">
+          <h2 id="set-history">Conversation history</h2>
+          <p id="history-state" class="hint">Kept in this browser tab only.</p>
+          <button type="button" id="clear-history" class="secondary">Clear history</button>
+        </section>
+        <section class="card" aria-labelledby="set-docs">
+          <h2 id="set-docs">Quality playbook</h2>
+          <p class="hint">How the assistant is designed and tested.</p>
+          <p class="link-row"><a class="button-link" href="/playbook">Open the playbook</a><a class="button-link" href="/playbook.pdf">Download PDF</a></p>
+        </section>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="signature">
+        <img src="/assets/brand/mark.svg" width="20" height="20" alt="">
+        <p><span class="signature-label">Created by</span> <span class="signature-name">{{brand.owner}}</span><span class="visually-hidden">, </span> <span class="signature-title">{{brand.owner_title}}</span></p>
+      </div>
+    </footer>
+  </main>
+
+  <p id="announce" class="visually-hidden" role="status" aria-live="polite"></p>
+</body>
+</html>

@@ -1,0 +1,15 @@
+# Secrets. Only .env.example is safe to share.
+.env
+.env.*
+!.env.example
+
+# Python caches
+__pycache__/
+*.pyc
+
+# Operating system files
+.DS_Store
+Thumbs.db
+
+# Leave records (employee names and history). Share only with permission.
+data/*.db

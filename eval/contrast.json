@@ -1,0 +1,353 @@
+[
+  {
+    "theme": "light",
+    "pair": "Body text on page",
+    "foreground": "#222C3F",
+    "background": "#F7F4EC",
+    "ratio": 12.74,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Body text on card",
+    "foreground": "#222C3F",
+    "background": "#FFFDF9",
+    "ratio": 13.78,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Headings on card",
+    "foreground": "#0C1B33",
+    "background": "#FFFDF9",
+    "ratio": 16.94,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Muted text on card",
+    "foreground": "#525B6C",
+    "background": "#FFFDF9",
+    "ratio": 6.73,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Muted text on tinted panel",
+    "foreground": "#525B6C",
+    "background": "#F0EBDF",
+    "ratio": 5.75,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Citation gold on card",
+    "foreground": "#735619",
+    "background": "#FFFDF9",
+    "ratio": 6.72,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Citation gold on tinted panel",
+    "foreground": "#735619",
+    "background": "#F0EBDF",
+    "ratio": 5.74,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Primary button label",
+    "foreground": "#F8F5EF",
+    "background": "#0C1B33",
+    "ratio": 15.82,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Your question bubble",
+    "foreground": "#F8F5EF",
+    "background": "#14274A",
+    "ratio": 13.6,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Badge: policy clause",
+    "foreground": "#0D544E",
+    "background": "#DCEDEA",
+    "ratio": 7.24,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Badge: not found",
+    "foreground": "#664400",
+    "background": "#F8E9C8",
+    "ratio": 7.31,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Badge: detail needed",
+    "foreground": "#243759",
+    "background": "#E5E9F0",
+    "ratio": 9.77,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Badge: AI worded",
+    "foreground": "#4F3B0E",
+    "background": "#EFE7D6",
+    "ratio": 8.69,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Input border on card",
+    "foreground": "#767E8E",
+    "background": "#FFFDF9",
+    "ratio": 4.02,
+    "minimum": 3.0,
+    "passes": true
+  },
+  {
+    "theme": "light",
+    "pair": "Focus ring on card",
+    "foreground": "#0F6E66",
+    "background": "#FFFDF9",
+    "ratio": 6.0,
+    "minimum": 3.0,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Body text on page",
+    "foreground": "#DBE0E9",
+    "background": "#0B111D",
+    "ratio": 14.25,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Body text on card",
+    "foreground": "#DBE0E9",
+    "background": "#121A2A",
+    "ratio": 13.13,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Headings on card",
+    "foreground": "#F4EFE4",
+    "background": "#121A2A",
+    "ratio": 15.17,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Muted text on card",
+    "foreground": "#A6AFC0",
+    "background": "#121A2A",
+    "ratio": 7.88,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Muted text on tinted panel",
+    "foreground": "#A6AFC0",
+    "background": "#1A2437",
+    "ratio": 7.04,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Citation gold on card",
+    "foreground": "#DBBD7E",
+    "background": "#121A2A",
+    "ratio": 9.6,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Citation gold on tinted panel",
+    "foreground": "#DBBD7E",
+    "background": "#1A2437",
+    "ratio": 8.58,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Primary button label",
+    "foreground": "#0B1426",
+    "background": "#D4B16A",
+    "ratio": 9.01,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Your question bubble",
+    "foreground": "#F4EFE4",
+    "background": "#243656",
+    "ratio": 10.54,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Badge: policy clause",
+    "foreground": "#BDEBE2",
+    "background": "#173D3B",
+    "ratio": 9.14,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Badge: not found",
+    "foreground": "#F7DFA6",
+    "background": "#43340F",
+    "ratio": 9.25,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Badge: detail needed",
+    "foreground": "#D3DEF3",
+    "background": "#222F49",
+    "ratio": 9.88,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Badge: AI worded",
+    "foreground": "#F1E3BF",
+    "background": "#3A3322",
+    "ratio": 9.83,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Input border on card",
+    "foreground": "#6F7D99",
+    "background": "#121A2A",
+    "ratio": 4.2,
+    "minimum": 3.0,
+    "passes": true
+  },
+  {
+    "theme": "dark",
+    "pair": "Focus ring on card",
+    "foreground": "#6FCFC0",
+    "background": "#121A2A",
+    "ratio": 9.41,
+    "minimum": 3.0,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Hero heading",
+    "foreground": "#F8F5EF",
+    "background": "#1B3766",
+    "ratio": 10.81,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Hero gold heading",
+    "foreground": "#E0BF7A",
+    "background": "#1B3766",
+    "ratio": 6.67,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Hero introduction",
+    "foreground": "#C6CEDF",
+    "background": "#1B3766",
+    "ratio": 7.45,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Hero small print",
+    "foreground": "#B7C1D6",
+    "background": "#1B3766",
+    "ratio": 6.51,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Eyebrow gold",
+    "foreground": "#D4AF63",
+    "background": "#1B3766",
+    "ratio": 5.66,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Navigation link",
+    "foreground": "#DDE3EF",
+    "background": "#0B1426",
+    "ratio": 14.28,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Footer text",
+    "foreground": "#C6CEDF",
+    "background": "#0B1426",
+    "ratio": 11.64,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Footer fine print",
+    "foreground": "#99A5BE",
+    "background": "#0B1426",
+    "ratio": 7.42,
+    "minimum": 4.5,
+    "passes": true
+  },
+  {
+    "theme": "both",
+    "pair": "Signature label",
+    "foreground": "#D4AF63",
+    "background": "#0B1426",
+    "ratio": 8.85,
+    "minimum": 4.5,
+    "passes": true
+  }
+]

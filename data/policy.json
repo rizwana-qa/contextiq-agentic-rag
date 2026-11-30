@@ -1,0 +1,436 @@
+{
+  "meta": {
+    "title": "Leave Policy",
+    "organisation": "ContextIQ",
+    "document_id": "ContextIQ-HR-POL-001",
+    "version": "2.0",
+    "effective_date": "1 July 2026",
+    "classification": "Internal - Synthetic demo document for AI training purposes. Not legal advice.",
+    "source_file": "ContextIQ_leave_policy.pdf",
+    "source_sha256": "73cf52337b7c03af85e54ed0ed756cc6e2fefb2dbbd5cb833cd502d2a5e220a2",
+    "page_count": 4
+  },
+  "sections": [
+    {
+      "id": "0",
+      "ref": "Intro",
+      "title": "About this policy",
+      "group": "General",
+      "pages": [
+        1
+      ],
+      "text": "This policy defines all leave entitlements at ContextIQ, how leave accrues, how to request it, and how requests are approved. It replaces Leave Policy v1 (March 2026) in full. Where UAE Federal Decree-Law No. 33 of 2021 (the UAE Labour Law) provides a greater benefit, the law prevails. Note: this is a synthetic, training-friendly policy created for demos, onboarding simulations, and HR-chatbot prototypes. It is not legal advice."
+    },
+    {
+      "id": "1.annual",
+      "ref": "§1",
+      "title": "At a glance: Annual leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Annual leave: 22 working days per year, full pay, 7 calendar days minimum notice (see section 3.4), no evidence required."
+    },
+    {
+      "id": "1.sick",
+      "ref": "§1",
+      "title": "At a glance: Sick leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Sick leave: 15 working days per year at full pay (then per section 4.4), notify same day within 1 hour of start time, medical certificate required for 2+ consecutive days."
+    },
+    {
+      "id": "1.maternity",
+      "ref": "§1",
+      "title": "At a glance: Maternity leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Maternity leave: 60 calendar days, full pay, 30 calendar days' notice before expected date, medical documentation required."
+    },
+    {
+      "id": "1.paternity",
+      "ref": "§1",
+      "title": "At a glance: Paternity leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Paternity leave: 5 working days within 6 months of birth, full pay, 30 calendar days' notice where foreseeable, birth certificate required."
+    },
+    {
+      "id": "1.parental",
+      "ref": "§1",
+      "title": "At a glance: Parental leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Parental leave (additional): 5 working days per parent within 6 months of birth, full pay, 14 calendar days' notice, birth certificate required."
+    },
+    {
+      "id": "1.bereavement",
+      "ref": "§1",
+      "title": "At a glance: Bereavement leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Bereavement leave: 5 working days (spouse/child/parent) or 3 working days (sibling/grandparent), full pay, notify as soon as possible, documentation may be requested."
+    },
+    {
+      "id": "1.marriage",
+      "ref": "§1",
+      "title": "At a glance: Marriage leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Marriage leave: 3 working days (once during employment), full pay, 14 calendar days' notice, marriage certificate required."
+    },
+    {
+      "id": "1.study",
+      "ref": "§1",
+      "title": "At a glance: Study leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Study leave: 10 working days per year (2+ years of service, enrolled at an accredited UAE institution), full pay, 14 calendar days' notice, exam schedule/enrollment proof required."
+    },
+    {
+      "id": "1.hajj",
+      "ref": "§1",
+      "title": "At a glance: Hajj leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Hajj leave: up to 30 calendar days (once during employment), unpaid, 60 calendar days' notice, no evidence required."
+    },
+    {
+      "id": "1.unpaid",
+      "ref": "§1",
+      "title": "At a glance: Unpaid leave",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Unpaid leave: up to 30 calendar days per year, case-by-case, unpaid, 30 calendar days' notice, manager and HR approval required."
+    },
+    {
+      "id": "1.holidays",
+      "ref": "§1",
+      "title": "At a glance: Public holidays",
+      "group": "At a glance",
+      "pages": [
+        1
+      ],
+      "text": "Public holidays: per the official UAE calendar, full pay, not deducted from annual leave."
+    },
+    {
+      "id": "2",
+      "ref": "§2",
+      "title": "Definitions",
+      "group": "General",
+      "pages": [
+        1
+      ],
+      "text": "Leave year: 1 January to 31 December. Working day: Monday to Friday, excluding UAE public holidays. Calendar day: any day, including weekends and public holidays. Immediate family: spouse, child, or parent. Leave system: the ContextIQ HR portal where all leave is requested, approved, and tracked."
+    },
+    {
+      "id": "3.1",
+      "ref": "§3.1",
+      "title": "Annual leave entitlement",
+      "group": "Annual leave",
+      "pages": [
+        1
+      ],
+      "text": "Full-time employees are entitled to 22 working days of paid annual leave per leave year. Part-time employees receive a pro-rata entitlement based on contracted hours. Employees who join or leave mid-year receive a pro-rata entitlement for that year."
+    },
+    {
+      "id": "3.2",
+      "ref": "§3.2",
+      "title": "Annual leave accrual and probation",
+      "group": "Annual leave",
+      "pages": [
+        1
+      ],
+      "text": "Annual leave accrues at 1.83 working days per completed calendar month of service. During the probation period, leave accrues normally; accrued days may be used during probation with line-manager approval."
+    },
+    {
+      "id": "3.3",
+      "ref": "§3.3",
+      "title": "Annual leave booking limits",
+      "group": "Annual leave",
+      "pages": [
+        1
+      ],
+      "text": "• The maximum single block of annual leave is 15 consecutive working days. Longer blocks require CEO approval.\n• At least 5 of the 22 days must be taken as one continuous block of 5 working days each year, to support genuine rest.\n• Leave may be taken in half-day units at minimum."
+    },
+    {
+      "id": "3.4",
+      "ref": "§3.4",
+      "title": "Notice periods for annual leave requests",
+      "group": "Annual leave",
+      "pages": [
+        1
+      ],
+      "text": "1-2 working days requested: 7 calendar days' notice.\n3-9 working days requested: 14 calendar days' notice.\n10 or more working days requested: 30 calendar days' notice. Managers respond to leave requests within 3 business days. Employees should not book non-refundable travel before approval is confirmed in the leave system."
+    },
+    {
+      "id": "3.5",
+      "ref": "§3.5",
+      "title": "Peak periods and restricted weeks",
+      "group": "Annual leave",
+      "pages": [
+        2
+      ],
+      "text": "During flagship delivery windows (major bootcamps, the annual conference season, and product launches), approvals may be restricted. HR publishes restricted weeks at the start of each quarter. Requests in restricted weeks require Head-of-Department approval."
+    },
+    {
+      "id": "4.1",
+      "ref": "§4.1",
+      "title": "Carry-over",
+      "group": "Carry-over",
+      "pages": [
+        2
+      ],
+      "text": "A maximum of 10 unused annual-leave days may be carried into the next leave year. Carry-over is automatic; no approval is needed."
+    },
+    {
+      "id": "4.2",
+      "ref": "§4.2",
+      "title": "Expiry of carried-over days",
+      "group": "Carry-over",
+      "pages": [
+        2
+      ],
+      "text": "Carried-over days must be used by 31 March (end of Q1) of the new leave year. Any carried-over days not used by 31 March expire without compensation."
+    },
+    {
+      "id": "4.3",
+      "ref": "§4.3",
+      "title": "Encashment of unused leave",
+      "group": "Carry-over",
+      "pages": [
+        2
+      ],
+      "text": "Unused annual leave is not paid out during employment. On termination of employment, accrued but unused annual leave for the current year is paid out at the employee's basic salary rate, in line with UAE Labour Law."
+    },
+    {
+      "id": "5.1",
+      "ref": "§5.1",
+      "title": "Sick leave entitlement",
+      "group": "Sick leave",
+      "pages": [
+        2
+      ],
+      "text": "Employees receive 15 working days of fully paid sick leave per leave year, available after completion of the probation period."
+    },
+    {
+      "id": "5.2",
+      "ref": "§5.2",
+      "title": "Sick leave notification",
+      "group": "Sick leave",
+      "pages": [
+        2
+      ],
+      "text": "• Notify your line manager within 1 hour of your normal start time on the first day of absence (message or call).\n• Log the absence in the leave system on the day of return, or earlier if able."
+    },
+    {
+      "id": "5.3",
+      "ref": "§5.3",
+      "title": "Medical certificates",
+      "group": "Sick leave",
+      "pages": [
+        2
+      ],
+      "text": "A medical certificate from a licensed practitioner is required for any absence of 2 or more consecutive working days, and may be requested for shorter or repeated absences where a pattern suggests misuse."
+    },
+    {
+      "id": "5.4",
+      "ref": "§5.4",
+      "title": "Extended illness",
+      "group": "Sick leave",
+      "pages": [
+        2
+      ],
+      "text": "If an illness continues beyond the 15 fully paid days, additional sick leave follows the UAE Labour Law structure within the same leave year: up to 30 further calendar days at half pay, then up to 45 further calendar days unpaid, subject to medical documentation. HR manages extended-illness cases confidentially with the employee."
+    },
+    {
+      "id": "5.5",
+      "ref": "§5.5",
+      "title": "Partial working when unwell",
+      "group": "Sick leave",
+      "pages": [
+        2
+      ],
+      "text": "If an employee is unwell but able to work reduced hours, this may be agreed with the line manager. Health always takes priority; nobody is expected to work while genuinely unwell."
+    },
+    {
+      "id": "6",
+      "ref": "§6",
+      "title": "Public holidays",
+      "group": "Public holidays",
+      "pages": [
+        2
+      ],
+      "text": "• ContextIQ observes the official UAE public-holiday calendar for Dubai-based employees. HR publishes the calendar each January.\n• Public holidays are paid and are not deducted from the annual-leave balance.\n• If a public holiday falls within an approved period of annual leave, that day is not counted as an annual-leave day.\n• Employees contracted outside the UAE observe the public holidays of their contract location.\n• Where business-critical operations (live events, launches) require work on a public holiday, the employee receives a substitute day off in lieu, to be taken within 60 days."
+    },
+    {
+      "id": "7.1",
+      "ref": "§7.1",
+      "title": "Maternity leave",
+      "group": "Family",
+      "pages": [
+        2,
+        3
+      ],
+      "text": "• 60 calendar days at full pay. This exceeds the UAE statutory minimum as an enhanced ContextIQ benefit.\n• Notify HR at least 30 calendar days before the expected date of leave, with medical documentation.\n• Leave may begin up to 30 days before the expected delivery date.\n• An additional period of up to 45 calendar days unpaid may be taken for medical reasons related to the pregnancy or delivery, with a medical certificate."
+    },
+    {
+      "id": "7.2",
+      "ref": "§7.2",
+      "title": "Nursing breaks",
+      "group": "Family",
+      "pages": [
+        3
+      ],
+      "text": "For 6 months following return from maternity leave, the employee is entitled to one paid nursing break of 1 hour per day, scheduled flexibly with the line manager."
+    },
+    {
+      "id": "7.3",
+      "ref": "§7.3",
+      "title": "Paternity leave",
+      "group": "Family",
+      "pages": [
+        3
+      ],
+      "text": "Fathers receive 5 working days at full pay, to be taken within 6 months of the child's birth, consecutively or split. Provide notice 30 calendar days ahead where foreseeable."
+    },
+    {
+      "id": "7.4",
+      "ref": "§7.4",
+      "title": "Parental leave (additional)",
+      "group": "Family",
+      "pages": [
+        3
+      ],
+      "text": "In addition to maternity/paternity leave, each parent may take 5 working days of paid parental leave within 6 months of the birth, in line with UAE Labour Law."
+    },
+    {
+      "id": "7.5",
+      "ref": "§7.5",
+      "title": "Adoption",
+      "group": "Family",
+      "pages": [
+        3
+      ],
+      "text": "Employees adopting a child under the age of 5 receive the same entitlements as in sections 7.1-7.4, measured from the date of placement."
+    },
+    {
+      "id": "7.6",
+      "ref": "§7.6",
+      "title": "Return to work",
+      "group": "Family",
+      "pages": [
+        3
+      ],
+      "text": "Managers must agree a written transition plan before leave begins and a re-onboarding plan for the return. Returning parents come back to the same role or an equivalent role on the same terms."
+    },
+    {
+      "id": "8.1",
+      "ref": "§8.1",
+      "title": "Bereavement (compassionate) leave",
+      "group": "Other leave",
+      "pages": [
+        3
+      ],
+      "text": "5 working days at full pay for the death of a spouse, child, or parent; 3 working days at full pay for the death of a sibling, grandparent, or grandchild. Notify your manager as soon as possible; documentation may be requested. Additional unpaid leave may be approved case-by-case."
+    },
+    {
+      "id": "8.2",
+      "ref": "§8.2",
+      "title": "Marriage leave",
+      "group": "Other leave",
+      "pages": [
+        3
+      ],
+      "text": "3 working days at full pay, once during employment, taken within 30 days of the marriage. Provide 14 calendar days' notice and a marriage certificate."
+    },
+    {
+      "id": "8.3",
+      "ref": "§8.3",
+      "title": "Study and exam leave",
+      "group": "Other leave",
+      "pages": [
+        3
+      ],
+      "text": "Employees with 2 or more years of service who are enrolled at an accredited UAE educational institution receive 10 working days of paid study leave per year for examinations, per UAE Labour Law. Provide the exam schedule 14 calendar days ahead."
+    },
+    {
+      "id": "8.4",
+      "ref": "§8.4",
+      "title": "Hajj leave",
+      "group": "Other leave",
+      "pages": [
+        3
+      ],
+      "text": "Muslim employees may take up to 30 calendar days of unpaid leave once during their employment to perform Hajj. Request 60 calendar days in advance so coverage can be planned."
+    },
+    {
+      "id": "8.5",
+      "ref": "§8.5",
+      "title": "Unpaid leave",
+      "group": "Other leave",
+      "pages": [
+        3
+      ],
+      "text": "• Up to 30 calendar days per leave year, approved case-by-case by the line manager and HR.\n• Annual leave must be exhausted first unless HR agrees otherwise.\n• Unpaid leave may affect payroll, benefits accrual, and visa arrangements; HR will confirm the impact in writing before approval."
+    },
+    {
+      "id": "9",
+      "ref": "§9",
+      "title": "Religious observance and Ramadan hours",
+      "group": "Observance",
+      "pages": [
+        3
+      ],
+      "text": "• During Ramadan, daily working hours are reduced by 2 hours for all employees, per UAE regulation.\n• Teams schedule meetings considerately around fasting and prayer times.\n• Additional flexibility (shifted hours, remote days) can be agreed with the line manager where the role allows."
+    },
+    {
+      "id": "10",
+      "ref": "§10",
+      "title": "How to request leave (workflow)",
+      "group": "Process",
+      "pages": [
+        3
+      ],
+      "text": "Step 1: Employee submits the request in the leave system with dates, leave type, and a short coverage plan (deliverables, who covers, key deadlines), per the notice table in section 3.4.\nStep 2: Line manager reviews and approves/declines with a reason, within 3 business days.\nStep 3: HR runs an automatic compliance check for balance, carry-over expiry, and restricted weeks.\nStep 4: Employee notifies affected stakeholders and hands over client-facing commitments before leave starts.\nStep 5: For emergency leave, the employee notifies their manager immediately by any channel, then submits the request retroactively within 48 hours. Approved leave appears in the shared team calendar. Cancelling approved leave restores the days to the employee's balance automatically."
+    },
+    {
+      "id": "11",
+      "ref": "§11",
+      "title": "Misuse and compliance",
+      "group": "Compliance",
+      "pages": [
+        4
+      ],
+      "text": "• Misrepresenting sickness, falsifying certificates, or working a second job while on sick leave are treated as misconduct under the ContextIQ Disciplinary Policy.\n• ContextIQ may request documentation where reasonable and lawful.\n• Managers may not pressure employees to cancel or shorten approved leave except in genuine business emergencies, and any such case must be reported to HR."
+    },
+    {
+      "id": "12",
+      "ref": "§12",
+      "title": "Governance and contacts",
+      "group": "Governance",
+      "pages": [
+        4
+      ],
+      "text": "• Policy owner: Head of People & Culture, ContextIQ.\n• Review cycle: annually, each June, or earlier if UAE labour regulations change.\n• Precedence: where an employment contract or UAE Labour Law grants a greater benefit, that provision prevails over this policy.\n• Questions: contact People & Culture via the HR portal, or ask ContextIQ bot, the ContextIQ HR assistant.\nVersion history: v1.0 (March 2026) initial synthetic policy. v2.0 (July 2026) full rewrite with fixed entitlements, notice tables, carry-over and expiry rules, extended parental provisions, and workflow SLAs."
+    }
+  ]
+}
