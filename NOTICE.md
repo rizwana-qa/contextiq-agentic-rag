@@ -6,7 +6,7 @@ The leave policy in `data/` (version 2.0) is a Decoding Data Science sample supp
 
 > Internal - Synthetic demo document for AI training purposes. Not legal advice.
 
-- Get permission from Decoding Data Science (DDS) before sharing this project or the policy publicly. This includes the source PDF, the extracted text in `data/policy.json`, and screenshots or documents that quote it.
+- Get permission from Decoding Data Science (DDS) before reusing or redistributing the policy elsewhere. This includes the source PDF, the extracted text in `data/policy.json`, and screenshots or documents that quote it.
 - Do not sell DDS content or DDS branding.
 - The policy must not be used to make real employment decisions.
 

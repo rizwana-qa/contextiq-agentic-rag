@@ -386,7 +386,7 @@ def pages() -> list[tuple[str, str]]:
         ["AI wording", chip("Unverified", "grey"), "Not run against the live service"],
         ["Sign-in and audit", chip("Red", "red"), "Absent"],
         ["Privacy", chip("Red", "red"), "No assessment"],
-        ["Brand and content rights", chip("Red", "red"), "Name not cleared; policy permission needed"],
+        ["Brand and content rights", chip("Red", "red"), "Name not cleared; policy reuse needs permission"],
     ], "compact")))
 
     out.append(("Runbook and cost", """
