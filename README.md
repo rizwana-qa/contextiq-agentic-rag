@@ -75,11 +75,22 @@ Dashed boxes and arrows are optional and run only when AI is switched on. The re
 | Policy wording by default, AI opt-in | Model wording by default (no recorded comparison) | Works offline at no model cost. Live AI is untested |
 | Rules engine first, model tool loop optional | A model-driven agent only, as in the notebook | Works without a key, and is the fallback when a model reply fails a check |
 | Read-only SQLite on a scoped copy | "Own data only" requested in a prompt | Other employees' rows are not in the database that model-written SQL runs against |
-| The notebook's agentic RAG pattern, built into this app | Its LlamaIndex and OpenAI stack | The existing retrieval already served the policy. No notebook code or packages are included |
+| The notebook's agentic RAG pattern, built into this app | Its LlamaIndex and OpenAI stack | BM25 was already in place. No notebook code or packages are included |
 
-### What came from the bootcamp notebook
+### What the notebook used, and what ContextIQ uses instead
 
-The agent design follows the bootcamp notebook "Agentic RAG Leave Assistant" ([full mapping](docs/AGENTIC_RAG.md)). **Mapped:** its policy and SQL tools, tool registry, agent loop, streamed events, reasoning effort levels, usage figures (now as reported by the model service) and short memory. Notice reasoning it left to the model became the fixed-rule `notice_planner`. **Replaced:** PDF splitting, `VectorStoreIndex` and embeddings by clause records and BM25; Gradio by the app's own pages. **Not carried over:** team analytics chart, availability bar, "Encrypted" and "Secure Session" labels, external logo and public share link.
+The agent design follows the bootcamp notebook "Agentic RAG Leave Assistant" ([full mapping](docs/AGENTIC_RAG.md)). The app does not run LlamaIndex, pandas, Gradio or an embedding model.
+
+| Notebook | What it did there | In ContextIQ |
+| --- | --- | --- |
+| LlamaIndex | Read the PDF, split it (`SentenceSplitter`, `chunk_size=300`, `chunk_overlap=40`), searched it (`VectorStoreIndex`, top 4) and ran the agent (`FunctionTool`, `FunctionAgent`, `Context`) | Prepared clauses in `data/policy.json`, BM25 in `app/retrieval.py`, and its own tools, agent loop and session memory in `app/tools.py`, `app/agent.py` and `app/sessions.py` |
+| pandas | Read SQL results into tables, displayed test results and held chart data | `sqlite3` in `app/database.py`. The chart was not carried over |
+| Gradio | Chat screen with demo sign-in, thinking level, balance table and public share link | The app's own pages in `web/`, served locally. No share link |
+| OpenAI `text-embedding-3-small` | Turned policy chunks and questions into vectors for search | Not used in the app. The same model was tested separately through OpenRouter ([Embedding test](#embedding-test)) and not adopted |
+
+**Why:** no packages to install to run the app, search works offline, and each cited source is one clause. **Trade-off:** keyword search can miss differently worded questions. On the latest test set the app refused 4 of 14 questions it should have answered. The notebook's splitter settings were not among the 57 tested, so these results don't rank ContextIQ against the notebook.
+
+**Mapped:** its policy and SQL tools, tool registry, agent loop, streamed events, reasoning effort levels, usage figures (now as reported by the model service) and short memory. Notice reasoning it left to the model became the fixed-rule `notice_planner`. **Not carried over:** team analytics chart, availability bar, "Encrypted" and "Secure Session" labels, external logo and public share link.
 
 ## How it is implemented
 
