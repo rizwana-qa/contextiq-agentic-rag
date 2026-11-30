@@ -378,14 +378,14 @@ By area: records access and SQL limits 63; agent, rules engine, agent checks and
 
 Model behaviour is tested only with local stand-ins. The contrast results (39 of 39 pairs, [recorded](eval/contrast.json)) are not an accessibility audit. Add `--save` to `evaluate.py` or `check_contrast.py` only to overwrite recorded results.
 
-**Platform status.** The test suite has been run on Windows and Linux, and the owner ran the embedding script on Windows (Python 3.14). `start.bat` is untested. Nothing has been run on Python 3.9. **Live AI chat, both wording and agent, has never been tested.**
+**Platform status.** The test suite has been run on Windows and Linux. On Windows (Python 3.14) the owner also ran the embedding script, and on 30 November 2026 started the app with `start.bat`, which reported it running at `http://127.0.0.1:8000`. Nothing has been run on Python 3.9. **Live AI chat, both wording and agent, has never been tested.**
 
 ## Setup and options
 
 Download or clone the repository and open its folder. There is nothing to install.
 
 - **macOS or Linux:** `sh start.sh`, or `python3 run.py`.
-- **Windows (starting the app is untested):** double-click `start.bat`, or run `py -3 run.py`.
+- **Windows:** double-click `start.bat`, or run `py -3 run.py`.
 
 Open the printed address if the browser does not. Press Ctrl+C to stop.
 
