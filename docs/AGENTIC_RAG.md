@@ -133,7 +133,7 @@ The sample records disagree with the policy in places. The app reports what the 
 
 | Item | Reason |
 | --- | --- |
-| LlamaIndex, pandas, Gradio, OpenAI embeddings | New dependencies, and the existing retrieval already serves the policy |
+| LlamaIndex, pandas, Gradio, OpenAI embeddings | New dependencies, and BM25 was already in place |
 | Team analytics chart | Needs data beyond the signed-in employee's own records |
 | Availability percentage bar | Not measured |
 | "Encrypted" and "Secure Session" labels | This app does not provide them |
