@@ -266,13 +266,15 @@ class OpeningTests(unittest.TestCase):
         return path
 
     def test_paths_with_spaces_and_uri_characters(self):
-        for name in ("my leave data.db", "what?mode=rw.db", "a#b.db", "100%25.db", "données é.db", "a&b=c.db"):
-            home = self.folder / "dir with space # ?"
-            home.mkdir(exist_ok=True)
-            try:
-                path = make_database(home / name)
-            except (OSError, sqlite3.Error):  # some systems do not allow '?' in a file name
-                continue
+        names = ["my leave data.db", "a#b.db", "100%25.db", "données é.db", "a&b=c.db"]
+        folder_name = "dir with space #"
+        if os.name != "nt":  # Windows does not allow '?' in a file or folder name
+            names.append("what?mode=rw.db")
+            folder_name += " ?"
+        home = self.folder / folder_name
+        home.mkdir()
+        for name in names:
+            path = make_database(home / name)
             before = sorted(p.name for p in home.iterdir())
             db = LeaveDatabase(path)
             self.assertEqual(db.employee(2).full_name, "Jordan Blake", name)

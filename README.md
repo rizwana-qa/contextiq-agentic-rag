@@ -11,7 +11,7 @@ ContextIQ is a local demo of an HR leave-policy assistant. Ask a question in pla
 | Retrieval | BM25 over 42 policy clauses, with synonym and topic rules. No embeddings |
 | Default answer | Policy wording, produced locally with no model call |
 | Latest evaluation set | 14 of 23 passed |
-| Tests | 357 run, 354 passed, 3 skipped, 0 failed (Linux, Python 3.13.18) |
+| Tests | 357 run, 0 failed. Windows: 355 passed, 2 skipped. Linux: 354 passed, 3 skipped |
 | Experiments | 57 chunking settings and one live embedding run, both below |
 | Run it | `python3 run.py` (Windows: `py -3 run.py`) |
 
@@ -365,20 +365,27 @@ python tools/evaluate.py               # prints results
 python tools/check_contrast.py         # checks colour pairs
 ```
 
-Run on 30 November 2026 on Linux with Python 3.13.18: **357 run, 354 passed, 3 skipped, 0 failed.** The 3 skips need the sample leave database, which was absent. The PDF page test is also skipped where `pdftotext` is not installed.
+Run on 30 November 2026, with no failures or errors on either system:
+
+| System | Run | Passed | Skipped | Why skipped |
+| --- | --- | --- | --- | --- |
+| Windows, Python 3.14, sample database present | 357 | 355 | 2 | Memory-use check does not run on Windows; `pdftotext` not installed |
+| Linux, Python 3.13.18, no sample database | 357 | 354 | 3 | The sample database tests |
+
+On Python 3.14 the run also prints one deprecation warning (`PurePath.as_uri`), raised by a test of Windows path handling.
 
 By area: records access and SQL limits 63; agent, rules engine, agent checks and agent server routes 119; policy assistant and planner 55; HTTP server 34; tools 32; model client 27; project integrity 18; embedding script 9.
 
 Model behaviour is tested only with local stand-ins. The contrast results (39 of 39 pairs, [recorded](eval/contrast.json)) are not an accessibility audit. Add `--save` to `evaluate.py` or `check_contrast.py` only to overwrite recorded results.
 
-**Platform status.** The test suite has been run only on Linux, and `start.bat` is untested. The owner ran the embedding script on Windows (Python 3.14). Nothing has been run on Python 3.9. **Live AI chat, both wording and agent, has never been tested.**
+**Platform status.** The test suite has been run on Windows and Linux, and the owner ran the embedding script on Windows (Python 3.14). `start.bat` is untested. Nothing has been run on Python 3.9. **Live AI chat, both wording and agent, has never been tested.**
 
 ## Setup and options
 
 Download or clone the repository and open its folder. There is nothing to install.
 
 - **macOS or Linux:** `sh start.sh`, or `python3 run.py`.
-- **Windows (untested):** double-click `start.bat`, or run `py -3 run.py`.
+- **Windows (starting the app is untested):** double-click `start.bat`, or run `py -3 run.py`.
 
 Open the printed address if the browser does not. Press Ctrl+C to stop.
 
