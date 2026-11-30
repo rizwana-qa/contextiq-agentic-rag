@@ -56,6 +56,7 @@ td { padding: 2mm 2.6mm; border-bottom: .25mm solid #E4DCC9; vertical-align: top
 tbody tr:nth-child(even) { background: #FAF7F0; }
 table.compact { font-size: 8.5pt; }
 table.compact td { padding: 1.45mm 2.4mm; }
+table.dense td { padding: .8mm 2.4mm; }
 table.findings td:first-child { white-space: nowrap; font-weight: 700; }
 
 .chip { display: inline-block; border-radius: 999px; padding: .2mm 2.6mm; font-size: 7.6pt; font-weight: 700; white-space: nowrap; }

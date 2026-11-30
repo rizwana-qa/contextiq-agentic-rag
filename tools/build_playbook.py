@@ -276,15 +276,22 @@ def pages() -> list[tuple[str, str]]:
     ], "compact findings")))
 
     labels = {
+        "test_agent": "Screening, rules engine, model loop, reply checks",
+        "test_agent_checks": "Invented evidence, claimed actions, wrong statuses and balances",
+        "test_agent_rules": "Months, statuses, year ends, overlaps, notice, other people",
+        "test_agentic_server": "Demo sign-in and the agent over HTTP",
         "test_assistant": "Retrieval, answers, model guardrails",
+        "test_database": "Own records only, read-only SQL, attacks and limits",
+        "test_embeddings": "Embedding experiment against a local stand-in",
         "test_planner": "Notice rules and input boundaries",
         "test_server": "Pages, API, security controls, logging",
         "test_llm": "Model client, failures, settings, key handling",
         "test_project": "Data against PDF, score floors, contrast, layout rules, hygiene",
+        "test_tools": "Tool registry, policy search, own records, notice planner",
     }
     out.append(("Test strategy", table(["Layer", "What it protects", "Tests"], [
         [e(name), labels.get(name, "See the module for its scope"), str(count)] for name, count in sorted(tests.items())
-    ] + [["<strong>Total</strong>", "", f"<strong>{total_tests}</strong>"]]) + """
+    ] + [["<strong>Total</strong>", "", f"<strong>{total_tests}</strong>"]], "compact dense") + """
 <h3>Approach</h3>
 <ul>
   <li><strong>Facts are checked against the source.</strong> Each stored clause must appear on its cited PDF page, and key figures are asserted.</li>
@@ -301,7 +308,7 @@ def pages() -> list[tuple[str, str]]:
         ["AI wording: unsupported claims in human review", "None in the reviewed sample"],
         ["Automated and manual accessibility check", "No serious issues open"],
         ["Security and privacy review", "Signed off"],
-    ], "compact") + """
+    ], "compact dense") + """
 <p class="small">These thresholds are proposals for the owner to agree, not industry standards.</p>
 """))
 
