@@ -15,6 +15,26 @@ ContextIQ is a local demo of an HR leave-policy assistant. Ask a question in pla
 | Experiments | 57 chunking settings and one live embedding run, both below |
 | Run it | `python3 run.py` (Windows: `py -3 run.py`) |
 
+## Author and how this was built
+
+- Created by Rizwana Zahoor, Principal Software Quality Engineer.
+- Built with Claude, an AI model from Anthropic, as the coding assistant. Every commit in this repository's history is authored by Claude. Check with `git log --format=%an`.
+- Rizwana chose to build it from the Decoding Data Science "Agentic RAG Leave Assistant" notebook design. No notebook code or packages are included ([mapping](docs/AGENTIC_RAG.md)).
+- She ran the embedding experiment live on Windows on 30 November 2026 ([Embedding test](#embedding-test)), and started the app with `start.bat` on Windows the same day.
+- Decoding Data Science approved publishing the project on GitHub. Reusing or redistributing the policy elsewhere still needs its permission ([NOTICE.md](NOTICE.md)).
+- [CONFIRM: add what you directed, reviewed or tested yourself, or delete this line. Add only what is true and can be checked.]
+
+## What this project shows
+
+Each point names the file or result to check.
+
+- A test set written before the refusal gate was redesigned: `holdout2` has 23 questions. It was written before the redesign and run once after it, with no further tuning. 14 of 23 passed. The 9 failures are listed by case in [eval/NOTES.md](eval/NOTES.md) and [eval/results.json](eval/results.json). The same builder wrote the questions and the system.
+- The first run, recorded: on its first run, `holdout` passed 4 of 16, and 0 of its 12 answerable questions. That run is kept as the historical record in [eval/results_first_run.json](eval/results_first_run.json). The gate was changed afterwards, so the later 16 of 16 on `holdout` is a regression check and not a result on new questions.
+- The refusal gate compared with a similarity cut-off: on the 10 tuned questions that should be refused, the cut-off answered 4 and the gate answered 0. On the latest set the gate refused 4 of 14 answerable questions and the cut-off refused none. The gate answered 2 of 8 questions that should be refused and the cut-off answered 1. The cut-off value was chosen on the tuned questions only. The app keeps the gate. See [eval/EMBEDDINGS.md](eval/EMBEDDINGS.md) and [eval/embedding_results.json](eval/embedding_results.json).
+- A chunking study with its caveats: 57 chunking settings were compared on 31 questions, and three setups were also scored on 14 later questions. No setting beat whole clauses by more than 2 of 31 questions at any single `k`, and the app uses one chunk per clause. The caveats are one synthetic policy, small sets, questions written by the builder, and picking from 57 settings. See [eval/CHUNKING.md](eval/CHUNKING.md) and [eval/chunking_results.json](eval/chunking_results.json).
+- A test suite and checks on model replies: 357 tests, run on Windows and Linux (see [Tests](#tests)). Model behaviour is tested only with local stand-ins. A model reply is shown only if it passes 9 checks (AI wording) or 8 checks (agent). The checks are patterns and cannot verify meaning. [docs/AGENTIC_RAG.md](docs/AGENTIC_RAG.md) lists replies that pass them although they are false or unproven.
+- Known defects are listed in this README: the failing `holdout2` questions and other defects in [Evaluation and tests](#evaluation-and-tests), and the limits in [Known limitations](#known-limitations). Not evaluated: the agent, AI wording and human judgement of answers. Live AI chat has never been tested.
+
 ## Architecture
 
 ```mermaid
