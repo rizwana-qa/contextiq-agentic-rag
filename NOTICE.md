@@ -1,5 +1,9 @@
 # Notices
 
+## Publication
+
+Decoding Data Science (DDS) approved publishing this repository on GitHub. Rizwana Zahoor confirmed this on 30 November 2026. This notice records that approval only. The permission requirement for reusing or redistributing DDS content elsewhere, set out below, still applies, and the leave database is still excluded from git.
+
 ## Policy content
 
 The leave policy in `data/` (version 2.0) is a Decoding Data Science sample supplied for a bootcamp. It is synthetic. In this copy the organisation name, assistant name and document ID were changed from theirs (document DDS-HR-POL-001) to ContextIQ (document ContextIQ-HR-POL-001). The rest of the wording is unchanged, and the rename does not change who the content belongs to. The document's own classification reads:
